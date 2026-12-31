@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F2F0EB;
+  --color-blueprint: #1555AE;
+  --color-blueprint-dark: #0E3F88;
+  --color-ink: #111111;
+  --color-ink-muted: #6C6C70;
+  --color-accent: #0A7CFF;
+  --color-accent-hover: #0066DB;
+  --color-selection-bg: #C9D8FF;
+  --color-selection-border: #2F54EB;
+  --color-footer-bg: #1C1C1E;
+  --color-footer-muted: #AEAEB2;
+  --color-window-chrome: #F6F6F6;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-anton), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F2F0EB;
+    color: #111111;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="switch"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+  }
+}
+
+/* Blueprint background texture without tiling seams */
+.bg-blueprint {
+  background-color: #1555AE;
+  background-image:
+    linear-gradient(to bottom, rgba(11, 46, 102, 0.2), rgba(11, 46, 102, 0.15)),
+    url("/images/blueprint-grid.jpg");
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* Marquee animation for tech strip */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.animate-marquee.is-paused,
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
